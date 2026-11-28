@@ -86,7 +86,21 @@
 
 % Encabezados cortos de página
 \shorttitle{Predicción espacial de accidentes en la ZMM}
-\shortauthors{E. Luna y Mateo}
+\shortauthors{A. E. Luna et al.}
+
+% La clase une al último autor con «and» en duro (\seq_use:cnnn con «~and~»).
+% \maketitleconY cambia ese último separador por «y» solo dentro del título.
+\ExplSyntaxOn
+\cs_new_eq:NN \__geo_seq_use:cnnn \seq_use:cnnn
+\NewDocumentCommand \maketitleconY { }
+  {
+    \group_begin:
+    \cs_set:Npn \seq_use:cnnn ##1##2##3##4
+      { \__geo_seq_use:cnnn {##1} {##2} {##3} { ~y~ } }
+    \maketitle
+    \group_end:
+  }
+\ExplSyntaxOff
 
 \begin{document}
 \let\WriteBookmarks\relax
@@ -97,7 +111,10 @@
 	Zona Metropolitana de Monterrey}
 
 \author[1]{Angel Eduardo Luna}
-\author[1]{Mateo}
+\author[1]{Mateo Rodolfo Flores Torres}
+\author[1]{Jenaro Alcaraz Saragosa}
+\author[1]{Roberto Pérez Castillo}
+\author[1]{Damián Yul Reynoso Tiburcio}
 \affiliation[1]{organization={Tecnológico de Monterrey},
 	city={Monterrey}, state={Nuevo León}, country={México}}
 
@@ -115,7 +132,7 @@
 	Monterrey
 \end{keywords}
 
-\maketitle
+\maketitleconY
 
 \input{secciones/01_introduccion}
 \input{secciones/02_datos}
