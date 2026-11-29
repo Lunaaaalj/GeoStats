@@ -8,7 +8,7 @@ En Monterrey ocurre un hecho de tránsito cada ocho minutos. Y cada dos días, e
 Les decimos "accidentes", como si fueran mala suerte. Quisimos comprobarlo: tomamos seis años de registros del INEGI (2019–2024), 379,294 hechos de tránsito en la Zona Metropolitana, y los pusimos en un mapa.
 
 Lo que encontramos:
-📍 1,000 cruces (el 1.8 % de la ciudad) concentran 4 de cada 10 hechos.
+📍 1,000 intersecciones (el 1.8 % de la ciudad) concentran 4 de cada 10 hechos.
 🛣️ Seis avenidas suman 60 mil hechos. El riesgo es de corredor, no de esquina.
 🕗 El pico no es de madrugada: es el martes a las 8 de la mañana.
 🗺️ Las mismas zonas aparecen año tras año, con todo y pandemia.
@@ -16,9 +16,9 @@ Lo que encontramos:
 
 No es azar. Tiene lugares, horarios y nombres de calle. Y un problema que se queda quieto se puede planear.
 
-No nos creas: compruébalo. El visor, el código y los datos son públicos. Escanea los QR de las últimas láminas o entra al link en nuestra bio. Busca tu cruce.
+No nos creas: compruébalo. El visor, el código y los datos son públicos. Escanea los QR de las últimas láminas o entra al link en nuestra bio. Busca tu intersección.
 
-¿Cuál es el cruce que más te preocupa en tu día a día? Te leemos en los comentarios 👇
+¿Cuál es la intersección que más te preocupa en tu día a día? Te leemos en los comentarios 👇
 
 Datos: ATUS, INEGI 2019–2024.
 
@@ -27,7 +27,7 @@ Datos: ATUS, INEGI 2019–2024.
 
 --- Versión corta (X / historias, ~280 caracteres) ---
 
-En Monterrey hay un hecho de tránsito cada 8 minutos, y 1,000 cruces concentran 4 de cada 10. No es mala suerte: tiene lugares, horarios y nombres de calle. Analizamos 6 años de datos del INEGI y los pusimos en un mapa que puedes explorar 👉 geo-stats-three.vercel.app
+En Monterrey hay un hecho de tránsito cada 8 minutos, y 1,000 intersecciones concentran 4 de cada 10. No es mala suerte: tiene lugares, horarios y nombres de calle. Analizamos 6 años de datos del INEGI y los pusimos en un mapa que puedes explorar 👉 geo-stats-three.vercel.app
 
 
 --- Notas antes de publicar ---

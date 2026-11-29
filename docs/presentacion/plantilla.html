@@ -63,7 +63,7 @@ body{margin:0; background:#071722; color:var(--grafito); font-family:var(--displ
 #cruces circle{transition:opacity .5s var(--curva), r .6s var(--curva)}
 #cruces.apagado circle{opacity:0}
 /* Los corredores: cada avenida se dibuja de un extremo al otro, con sus
-   propios cruces. Es la misma idea de la lámina puesta en movimiento. */
+   propios intersecciones. Es la misma idea de la lámina puesta en movimiento. */
 #corredores{transition:opacity .5s var(--curva)}
 #corredores.apagado{opacity:0}
 #corredores path{transition:stroke-dashoffset 1.6s var(--lento) .25s}
@@ -673,13 +673,13 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
 <!-- ============ 16 · CORREDORES ============ -->
 <section class="slide" data-t="Corredores, no esquinas" data-parte="Parte 2"
   data-capa="ninguna" data-corredores="si" data-marco="corredor" data-velo="claro"
-  data-notas="Los cruces peores se encadenan sobre las mismas avenidas. Seis avenidas reúnen 60 mil hechos de tránsito, el 16 % de toda la metrópoli. Atender una esquina mueve poco; atender un corredor mueve el mapa.">
+  data-notas="Las intersecciones peores se encadenan sobre las mismas avenidas. Seis avenidas reúnen 60 mil hechos de tránsito, el 16 % de toda la metrópoli. Atender una esquina mueve poco; atender un corredor mueve el mapa.">
   <div class="ceja" data-anim style="--i:0">La forma del riesgo</div>
   <h2 data-anim style="--i:1">Es de corredor, no de esquina</h2>
   <div class="marco">
     <div class="col media">
       <div class="barras" data-barras="vialidades" style="--et:178px"></div>
-      <p class="pie" data-anim style="--i:9" style="max-width:40ch">Hechos de tránsito 2019–2024 sobre cada vialidad, sumando todos sus cruces.</p>
+      <p class="pie" data-anim style="--i:9" style="max-width:40ch">Hechos de tránsito 2019–2024 sobre cada vialidad, sumando todas sus intersecciones.</p>
     </div>
   </div>
 </section>
@@ -697,25 +697,25 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
 <!-- ============ 18 · CONCENTRACIÓN ============ -->
 <section class="slide" data-t="La concentración" data-parte="Parte 2"
   data-capa="ninguna" data-marco="fuera" data-velo="lleno"
-  data-notas="La curva de concentración: los cruces ordenados de mayor a menor contra el porcentaje acumulado de hechos de tránsito. Los 50 peores, que son el 0.1 % de los cruces, concentran el 7.5 %. Mil cruces, el 1.8 %, concentran el 40 %. Al revés: el 91 % de los cruces aporta menos de un tercio. Repartir el presupuesto parejo por la ciudad es repartirlo donde casi no pasa nada.">
+  data-notas="La curva de concentración: las intersecciones ordenadas de mayor a menor contra el porcentaje acumulado de hechos de tránsito. Las 50 peores, que son el 0.1 % de las intersecciones, concentran el 7.5 %. Mil intersecciones, el 1.8 %, concentran el 40 %. Al revés: el 91 % de las intersecciones aporta menos de un tercio. Repartir el presupuesto parejo por la ciudad es repartirlo donde casi no pasa nada.">
   <div class="ceja" data-anim style="--i:0">Concentración</div>
-  <h2 data-anim style="--i:1">Mil cruces explican cuatro de cada diez</h2>
+  <h2 data-anim style="--i:1">Mil intersecciones explican cuatro de cada diez</h2>
   <div class="marco">
     <div class="col media"><div class="grafica" data-g="lorenz" style="width:100%;height:410px"></div></div>
     <div class="col">
       <table data-anim style="--i:2">
-        <thead><tr><th>Los peores…</th><th style="text-align:right">% de los cruces</th><th style="text-align:right">% acumulado de hechos de tránsito</th></tr></thead>
+        <thead><tr><th>Las peores…</th><th style="text-align:right">% de las intersecciones</th><th style="text-align:right">% acumulado de hechos de tránsito</th></tr></thead>
         <tbody data-tabla="hitos"></tbody>
       </table>
-      <p class="entrada" data-anim style="--i:4">Al revés: el <b>91 %</b> de los cruces aporta menos de un tercio de los hechos de tránsito.</p>
+      <p class="entrada" data-anim style="--i:4">Al revés: el <b>91 %</b> de las intersecciones aporta menos de un tercio de los hechos de tránsito.</p>
     </div>
   </div>
 </section>
 
 <!-- ============ 19 · LOS DIEZ PEORES ============ -->
-<section class="slide" data-t="Los diez peores cruces" data-parte="Parte 2"
+<section class="slide" data-t="Los diez peores intersecciones" data-parte="Parte 2"
   data-capa="ninguna" data-cruces="si" data-etiquetas="si" data-marco="zoom" data-velo="claro"
-  data-notas="Cualquiera de estos diez se puede visitar mañana: esa es la diferencia entre un mapa de calor y una lista de trabajo. Los números del mapa son los de la tabla. Fidel Velázquez con Fray Luis de León, en San Nicolás, acumula 1,024 hechos de tránsito en seis años.">
+  data-notas="Cualquiera de estas diez se puede visitar mañana: esa es la diferencia entre un mapa de calor y una lista de trabajo. Los números del mapa son los de la tabla. Fidel Velázquez con Fray Luis de León, en San Nicolás, acumula 1,024 hechos de tránsito en seis años.">
   <div class="ceja" data-anim style="--i:0">Los puntos negros</div>
   <h2 data-anim style="--i:1">Tienen nombre y apellido</h2>
   <div class="marco">
@@ -750,17 +750,17 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
 <!-- ============ 21 · LOS CUATRO PERFILES ============ -->
 <section class="slide" data-t="Los cuatro perfiles" data-parte="Parte 2"
   data-capa="ninguna" data-marco="fuera" data-velo="lleno"
-  data-notas="Esta es la tabla que conviene leer en voz alta. Cada columna es un grupo y cada renglón uno de los siete rasgos; el color dice si ese grupo está por encima o por debajo del promedio de todos. Alto flujo es el grupo más grande, 1,163 cruces, y no destaca en nada salvo en tener el promedio de vehículos más alto y la tasa de afectados más baja, 2.8 %: son alcances, fierros y no personas. Corredor de motocicleta: 9.6 % de sus hechos de tránsito involucra moto, casi el triple del anterior, y casi tres de cada diez ocurren en fin de semana. Pérdida de control nocturna: 14.4 % de madrugada y 25.4 % contra objeto fijo, con el promedio de vehículos más bajo, 1.77 — un solo vehículo que se sale del camino y pega contra algo. Exposición de peatón y ciclista: 7.7 % de sus hechos de tránsito arrolla a alguien y 13.2 % deja afectados, casi cinco veces el primer grupo. El giro está ahí: el grupo más grande es el menos dañino por hecho de tránsito, y el más chico es el que manda gente al hospital.">
+  data-notas="Esta es la tabla que conviene leer en voz alta. Cada columna es un grupo y cada renglón uno de los siete rasgos; el color dice si ese grupo está por encima o por debajo del promedio de todos. Alto flujo es el grupo más grande, 1,163 intersecciones, y no destaca en nada salvo en tener el promedio de vehículos más alto y la tasa de afectados más baja, 2.8 %: son alcances, fierros y no personas. Corredor de motocicleta: 9.6 % de sus hechos de tránsito involucra moto, casi el triple del anterior, y casi tres de cada diez ocurren en fin de semana. Pérdida de control nocturna: 14.4 % de madrugada y 25.4 % contra objeto fijo, con el promedio de vehículos más bajo, 1.77 — un solo vehículo que se sale del camino y pega contra algo. Exposición de peatón y ciclista: 7.7 % de sus hechos de tránsito arrolla a alguien y 13.2 % deja afectados, casi cinco veces el primer grupo. El giro está ahí: el grupo más grande es el menos dañino por hecho de tránsito, y el más chico es el que manda gente al hospital.">
   <div class="ceja" data-anim style="--i:0">Tipología</div>
-  <h2 data-anim style="--i:1">Los cuatro perfiles de cruce</h2>
-  <p class="entrada" data-anim style="--i:2;max-width:none">Los 2,302 cruces con 30 o más hechos de tránsito, agrupados por <b>qué porcentaje de sus hechos de tránsito</b> cumple cada rasgo. Cada columna es un grupo; el color dice si está por encima o por debajo del promedio.</p>
+  <h2 data-anim style="--i:1">Los cuatro perfiles de intersección</h2>
+  <p class="entrada" data-anim style="--i:2;max-width:none">Las 2,302 intersecciones con 30 o más hechos de tránsito, agrupados por <b>qué porcentaje de sus hechos de tránsito</b> cumple cada rasgo. Cada columna es un grupo; el color dice si está por encima o por debajo del promedio.</p>
   <div class="marco"><div class="grafica" data-g="tipos" style="width:100%"></div></div>
 </section>
 
 <!-- ============ 22 · PERSISTENCIA ============ -->
 <section class="slide" data-t="El mapa se repite" data-parte="Parte 2"
   data-capa="a2019" data-marco="derecha" data-velo="claro" data-ciclo="anios"
-  data-notas="El mismo mapa, año por año, con la misma escala de color. Cambia el nivel, no el dibujo: de los 200 peores cruces, 155 aparecen en los seis años, con una pandemia en medio. Y 53 de los 100 peores de 2019-20 siguen entre los peores de 2023-24. Un problema que se queda quieto es un problema que se puede planear: esto es lo que hace posible la Parte 3.">
+  data-notas="El mismo mapa, año por año, con la misma escala de color. Cambia el nivel, no el dibujo: de las 200 peores intersecciones, 155 aparecen en los seis años, con una pandemia en medio. Y 53 de las 100 peores de 2019-20 siguen entre las peores de 2023-24. Un problema que se queda quieto es un problema que se puede planear: esto es lo que hace posible la Parte 3.">
   <div class="ceja" data-anim style="--i:0">Persistencia</div>
   <h2 data-anim style="--i:1">Y el mapa casi no se mueve</h2>
   <p class="entrada" data-anim style="--i:3;margin-bottom:0">Cambia el nivel, no el dibujo: lo que se repite se puede anticipar.</p>
@@ -774,7 +774,7 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
         </div>
         <div data-anim style="--i:4">
           <div class="l arde"><span class="cuenta" data-v="155">155</span></div>
-          <div class="pie">de los 200 peores cruces aparecen en <b>los seis años</b></div>
+          <div class="pie">de las 200 peores intersecciones aparecen en <b>los seis años</b></div>
         </div>
       </div>
       <div class="grafica" data-g="tendencia" style="width:92%;margin-top:6px"></div>
@@ -857,7 +857,7 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
   data-capa="ninguna" data-marco="fuera" data-velo="lleno"
   data-notas="El visor deja acercarse hasta la esquina, filtrar por año, tipo de usuario y gravedad, y ver el pronóstico de cada zona con su incertidumbre. Es la forma de que esto no termine en una presentación.">
   <div class="ceja" data-anim style="--i:0">El visor interactivo</div>
-  <h2 data-anim style="--i:1">Busca tu cruce</h2>
+  <h2 data-anim style="--i:1">Busca tu intersección</h2>
   <div class="marco" style="align-items:center">
     <div class="col media">
       <div class="pila">
@@ -1102,7 +1102,7 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
   });
   svg.appendChild(gVias);
 
-  // los cruces, encima de la rejilla
+  // las intersecciones, encima de la rejilla
   var gCruces = svgEl("g", {id: "cruces"});
   var maxCruce = D.cruces.xy[0][2];
   D.cruces.xy.forEach(function(c, idx){
@@ -1117,7 +1117,7 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
     gCruces.appendChild(p);
     if (idx < 10){
       // El número de la tabla, junto al punto: así la lista y el mapa se leen juntos.
-      // Alternar arriba y abajo: el 1 y el 4 son cruces vecinos y sus números se pisarían.
+      // Alternar arriba y abajo: el 1 y el 4 son intersecciones vecinas y sus números se pisarían.
       var e = svgEl("text", {x: c[0] + r + 0.4, y: (maxY - c[1]) - minY + (idx % 2 ? 2.3 : -0.6), "font-size": 1.9});
       e.textContent = idx + 1;
       gCruces.appendChild(e);
@@ -1368,7 +1368,7 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
     var linea = svgEl("path", {d: d, fill: "none", stroke: "#005991", "stroke-width": 2.6,
       "stroke-linejoin": "round"});
     s.appendChild(linea);
-    // el hito de los mil cruces
+    // el hito de los mil intersecciones
     var hito = D.cruces.hitos[2];
     s.appendChild(svgEl("line", {x1: px(hito[1]), y1: py(0), x2: px(hito[1]), y2: py(hito[2]),
       stroke: "#B15E2E", "stroke-width": 1.2, "stroke-dasharray": "4 3"}));
@@ -1377,11 +1377,11 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
     s.appendChild(svgEl("circle", {cx: px(hito[1]), cy: py(hito[2]), r: 5, fill: "#B15E2E"}));
     var et = svgEl("text", {x: px(hito[1]) + 14, y: py(hito[2]) - 10,
       "font-family": "Montserrat, sans-serif", "font-size": 14, "font-weight": 700, fill: "#8B2C1A"});
-    et.textContent = "1,000 cruces → 40 %";
+    et.textContent = "1,000 intersecciones → 40 %";
     s.appendChild(et);
     s.appendChild(svgEl("text", {x: px(50), y: H - 6, "text-anchor": "middle",
       "font-family": "Montserrat, sans-serif", "font-size": 12, fill: "#2C2C2C",
-      "fill-opacity": .55})).textContent = "% de los cruces, del peor al mejor";
+      "fill-opacity": .55})).textContent = "% de las intersecciones, de la peor a la mejor";
     var ey = svgEl("text", {x: 14, y: py(50), "text-anchor": "middle",
       "font-family": "Montserrat, sans-serif", "font-size": 12, fill: "#2C2C2C", "fill-opacity": .55,
       transform: "rotate(-90 14 " + py(50) + ")"});
@@ -1543,7 +1543,7 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
         'letter-spacing:0;text-transform:none;color:' +
         (idx === 3 ? "var(--ladrillo)" : "var(--prusia)") + '">' + x.nombre + '</div>' +
         '<div style="font-family:var(--cifra);font-size:12px;color:var(--tenue);margin-top:5px">' +
-        miles(x.cruces) + " cruces</div>";
+        miles(x.cruces) + " intersecciones</div>";
       enc.appendChild(th);
     });
     var cab = el("thead");
@@ -1892,7 +1892,7 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
     D.cruces.hitos.forEach(function(h, idx){
       var tr = el("tr", idx === 2 ? "cima" : null);
       var ultimo = idx === D.cruces.hitos.length - 1;
-      tr.innerHTML = "<td>" + (ultimo ? "Todos: " : "") + miles(h[0]) + " cruces</td>" +
+      tr.innerHTML = "<td>" + (ultimo ? "Todas: " : "") + miles(h[0]) + " intersecciones</td>" +
         '<td class="n">' + h[1].toFixed(2) + "<i class='e'></i>%</td>" +
         '<td class="n">' + h[2].toFixed(1) + "<i class='e'></i>%</td>";
       t.appendChild(tr);
@@ -2160,12 +2160,12 @@ body.sobreLamina:not(.noche) #cadena .nodo.aqui{background:var(--oxido)}
     }
     if (s.dataset.corredores === "si"){
       der.innerHTML = '<div class="titulo">Las seis avenidas con más hechos de tránsito</div>' +
-        "<div>dibujadas con sus propios cruces · el área del punto es el conteo</div>";
+        "<div>dibujadas con sus propias intersecciones · el área del punto es el conteo</div>";
       return;
     }
     if (capa === "ninguna"){
       der.innerHTML = s.dataset.cruces === "si"
-        ? '<div class="titulo">Los 600 cruces con más hechos de tránsito</div>' +
+        ? '<div class="titulo">Las 600 intersecciones con más hechos de tránsito</div>' +
           "<div>el área del círculo es el conteo · 2019–2024</div>"
         : '<div class="titulo">Rejilla de la ZMM</div>' +
           "<div>2,241 zonas de 500 m de lado</div>";

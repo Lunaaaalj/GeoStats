@@ -41,12 +41,12 @@ el hilo que une las cuatro partes. Cada lámina lo configura con atributos:
 |---|---|
 | `data-capa` | `total`, `a2019`…`a2024`, `moto`, `peaton`, `ciclista`, `victimas`, `heridos`, `muertos` (defunciones), `anillos`, `p2027`, `ptop5`, `ninguna` |
 | `data-mapa` | `mx` cambia al mapa del país; al salir de esa lámina se acerca hasta Monterrey y entrega el relevo al de la ZMM |
-| `data-corredores` | `si` apaga la rejilla y dibuja las seis avenidas con sus propios cruces |
+| `data-corredores` | `si` apaga la rejilla y dibuja las seis avenidas con sus propias intersecciones |
 | `data-rampa` | `fria` (lo observado) · `calida` (lo estimado) |
 | `data-marco` | `llena`, `derecha`, `zoom`, `corredor`, `mini`, `fuera` |
 | `data-velo` | `claro` (degradado), `lleno` (sólido), `tinta` (degradado sobre azul), `noche` (azul sólido, sin mapa) |
-| `data-cruces` | `si` para superponer los 600 cruces con más accidentes |
-| `data-etiquetas` | `si` numera los diez peores cruces sobre el mapa y atenúa el resto |
+| `data-cruces` | `si` para superponer las 600 intersecciones con más accidentes |
+| `data-etiquetas` | `si` numera las diez peores intersecciones sobre el mapa y atenúa el resto |
 | `data-notas` | el texto que muestra la tecla `N` |
 | `data-paso` | (en un elemento con `data-anim`) se revela de uno en uno con la tecla de avanzar; la lámina cambia hasta que no queda nada por decir |
 
@@ -64,8 +64,8 @@ uv run --with segno --no-project python docs/presentacion/construir.py
 
 `datos.py` lee `processed/` y deja en `datos.json` las 13 capas de las 2 241
 celdas, la retícula nacional de 0,1°, las 168 horas, la curva de concentración,
-las series municipales, los cruces, las vialidades, los seis corredores y los
-centroides del agrupamiento de cruces. `construir.py` sustituye las marcas de la plantilla:
+las series municipales, las intersecciones, las vialidades, los seis corredores y los
+centroides del agrupamiento de intersecciones. `construir.py` sustituye las marcas de la plantilla:
 
 | Marca | Qué inserta |
 |---|---|
@@ -89,7 +89,7 @@ original es uno solo y no puede estar en 32 páginas a la vez.
 Sigue el manual de identidad de GeoStats: la paleta de seis colores, las tres
 tipografías (Montserrat, Cormorant Garamond, Roboto Mono) y su vocabulario
 gráfico. La red de nodos del manual no se dibuja como adorno: **es el propio
-mapa**, porque los 54 742 cruces de la metrópoli son literalmente una red de
+mapa**, porque las 54 742 intersecciones de la metrópoli son literalmente una red de
 nodos.
 
 Las marcas de datos usan `#005991` y no el `#003153` de marca: la validación de

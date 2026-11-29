@@ -45,7 +45,7 @@ al georreferenciar (\texttt{docs/diccionario\_de\_datos.md}).
 
 Dos consecuencias se siguen para el uso de la base. Primera, la coordenada
 describe en qué calle ocurrió el accidente y no en qué punto de ella. Un parte
-con una sola calle no define un cruce; los 3,072 accidentes de la ZMM marcados en
+con una sola calle no define una intersección; los 3,072 accidentes de la ZMM marcados en
 intersección sin \texttt{CALLE2} (§\ref{sec:datos-calidad}) son de este tipo. Su
 coordenada se lee como un punto fijo de esa calle. Es una lectura de los datos y
 no un hecho que \textcite{inegi_sintesis2016} establezca, y la bandera de punto
@@ -187,7 +187,7 @@ el dato es un conteo sobre nodos y no sobre posiciones continuas.
 solo par de calles. Las 131,180 coordenadas distintas se reducen a 54,742 nodos
 con una tolerancia de 10\,m (\texttt{id\_punto\_4d}). Los nodos son los puntos con
 al menos un accidente registrado en 2019--2024: no son la red vial ni el total de
-cruces de la ZMM, porque un cruce sin accidentes no aparece en ATUS. Esta
+intersecciones de la ZMM, porque una intersección sin accidentes no aparece en ATUS. Esta
 lectura es consistente con el procedimiento que describe la Síntesis
 (§\ref{sec:datos-captacion}): el parte registra calles y no coordenadas, y la
 coordenada se asigna después a partir de ellas \parencite{inegi_sintesis2016}. Los
@@ -253,7 +253,7 @@ selección es reversible.
 \texttt{URBANA} no indica si la zona es urbana: distingue accidentes en
 intersección (código 1, 366,484) de accidentes fuera de ella (código 2, 6,232), y
 el código 0 marca los 6,578 suburbanos. Es la variable que separa el análisis de
-cruces del de tramos.
+intersecciones del de tramos.
 
 Los modelos usan una fracción de las columnas estructurales: la celda, derivada de
 \texttt{LONGITUD} y \texttt{LATITUD}; \texttt{ANIO} y \texttt{MES}, y
