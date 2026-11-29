@@ -233,7 +233,7 @@ def _conteo(titulo: str, hechos: str, defunciones: str):
 
 
 SECCIONES = [
-    ("Cruce", [("nombre", "Cruce"), ("interseccion", "Intersección (dos calles)")]),
+    ("Intersección", [("nombre", "Intersección"), ("interseccion", "Intersección (dos calles)")]),
     _conteo("Totales", "hechos", "defunciones"),
     _conteo("Solo peatones", "hechos_peaton", "def_peaton"),
     _conteo("Solo ciclistas", "hechos_ciclista", "def_ciclista"),
@@ -255,9 +255,9 @@ def columnas_de(secciones) -> list[tuple[str, str]]:
 NOTAS = [
     ("Fuente", "ATUS (INEGI), Zona Metropolitana de Monterrey, 2019-2024; "
                "data/processed/atus_zmm_limpio.parquet."),
-    ("Cruce", "Nodo id_punto_4d (10 m de tolerancia) cuya ubicación más frecuente es "
+    ("Intersección", "Nodo id_punto_4d (10 m de tolerancia) cuya ubicación más frecuente es "
               "«Intersección». Nombre: el par de vialidades que más se repite."),
-    ("Hechos de tránsito", "Accidentes registrados en el cruce."),
+    ("Hechos de tránsito", "Accidentes registrados en la intersección."),
     ("Defunciones", "Suma de TOTMUERTOS: conductores, pasajeros, peatones, ciclistas y otros."),
     ("Hechos con peatones", "Atropellamiento (TIPACCID = 2) o algún peatón muerto."),
     ("Hechos con ciclistas", "Colisión con ciclista (TIPACCID = 11) o algún ciclista muerto."),
@@ -275,34 +275,34 @@ NOTAS = [
     ("Nombres de calles", "Se comparan homologados (sin acentos, sin «Avenida»/«Calle», con "
                           "alias), así «Lázaro Cárdenas» y «Av. Lazaro Cardenas» son la misma "
                           "calle; se muestra la escritura más común."),
-    ("Cruce: «A × B» o «A»", "«A × B» cuando los partes nombran dos calles distintas (el orden "
-                             "no importa); si algún parte del cruce trae dos calles, gana el par más "
+    ("Intersección: «A × B» o «A»", "«A × B» cuando los partes nombran dos calles distintas (el orden "
+                             "no importa); si algún parte de la intersección trae dos calles, gana el par más "
                              "frecuente. Solo «A» cuando ningún parte trae una segunda calle distinta: "
                              "falta, dice «NINGUNO»/«SIN REFERENCIA»/«SIN NOMBRE» o repite la calle 1."),
-    ("Intersección (dos calles)", "Sí si el nombre del cruce tiene dos calles distintas; No si "
+    ("Intersección (dos calles)", "Sí si el nombre de la intersección tiene dos calles distintas; No si "
                                   "solo nombra una. Todos los puntos de la tabla están marcados "
                                   "como intersección por el agente (URBANA = 1)."),
-    ("Calles sin cruce", "Hoja aparte con los accidentes cuyo parte no ubica el cruce, sumados "
+    ("Calles sin intersección", "Hoja aparte con los accidentes cuyo parte no ubica la intersección, sumados "
                          "en una fila por calle y municipio. Sin coordenadas: una calle "
                          "recorre kilómetros. Sus rankings son solo entre calles; los de la "
-                         "hoja «Cruces», solo entre cruces."),
-    ("Sin calle", "Los accidentes de un punto sin cruce cuyo parte no trae ninguna calle "
+                         "hoja «Intersecciones», solo entre intersecciones."),
+    ("Sin calle", "Los accidentes de un punto sin intersección cuyo parte no trae ninguna calle "
                   "(vacía o «NINGUNO», «SIN REFERENCIA»…) no aparecen en ninguna hoja: no hay "
                   "vía a la cual sumarlos, y juntarlos por municipio los haría pasar por una calle."),
     ("Punto por defecto", "El parte no trae coordenadas: el INEGI las asigna después a partir de "
                           "las calles anotadas. Si el parte nombra una sola calle, cae en un punto "
                           "fijo de ella. Por eso un accidente de una sola calle pasa a «Calles sin "
-                          "cruce» si su coordenada exacta reúne 5 o más accidentes y la mitad o "
+                          "intersección» si su coordenada exacta reúne 5 o más accidentes y la mitad o "
                           "más también nombran una sola calle, aunque ese punto tenga nombre de "
-                          "cruce. Ej.: 609 de 610 accidentes en una coordenada de «Fidel "
+                          "intersección. Ej.: 609 de 610 accidentes en una coordenada de «Fidel "
                           "Velázquez × Manuel L. Barragán» solo dicen «Manuel L. Barragán»."),
-    ("Calles sin cruce con muchos hechos", "Una fila con muchos hechos casi siempre es un punto por defecto, no un "
-                        "cruce: el agente ubicó la calle sin el cruce y todos los partes caen "
+    ("Calles sin intersección con muchos hechos", "Una fila con muchos hechos casi siempre es un punto por defecto, no una "
+                        "intersección: el agente ubicó la calle sin la intersección y todos los partes caen "
                         "en la misma coordenada. Ej.: «Sendero Norte», 227 hechos de 2019 a "
                         "2024 en una sola coordenada (98 %). Cuéntelos con cautela."),
-    ("Ranking", "El ranking va junto a los hechos de tránsito de su sección; 1 = el cruce con más. Empates comparten el lugar más alto (método «min»), "
-                 "así que muchos cruces con 0 defunciones empatan en el mismo lugar."),
-    ("Coordenadas", "Mediana de LATITUD y LONGITUD de los hechos del cruce (WGS84)."),
+    ("Ranking", "El ranking va junto a los hechos de tránsito de su sección; 1 = la intersección con más. Empates comparten el lugar más alto (método «min»), "
+                 "así que muchas intersecciones con 0 defunciones empatan en el mismo lugar."),
+    ("Coordenadas", "Mediana de LATITUD y LONGITUD de los hechos de la intersección (WGS84)."),
     ("Generado con", "uv run tabla-cruces (src/geostats/tabla_cruces.py)."),
 ]
 
@@ -310,7 +310,7 @@ NOTAS = [
 def escribir_excel(cruces: pd.DataFrame, calles: pd.DataFrame, ruta) -> None:
     """Una hoja de cruces, una de calles sin cruce y las notas."""
     with pd.ExcelWriter(ruta, engine="openpyxl") as xl:
-        for nombre, tabla in (("Cruces", cruces), ("Calles sin cruce", calles)):
+        for nombre, tabla in (("Intersecciones", cruces), ("Calles sin intersección", calles)):
             tabla.to_excel(xl, sheet_name=nombre, index=False, startrow=1)
             _dar_formato(xl.sheets[nombre], tabla)
         pd.DataFrame(NOTAS, columns=["Concepto", "Definición"]).to_excel(
@@ -359,7 +359,7 @@ def _dar_formato(hoja, tabla: pd.DataFrame) -> None:
     hoja.freeze_panes = "B3"
     hoja.auto_filter.ref = f"A2:{get_column_letter(len(tabla.columns))}{n}"
 
-    anchos = {"Cruce": 48, "Intersección (dos calles)": 14, "Municipio": 22, "Google Maps": 15,
+    anchos = {"Intersección": 48, "Intersección (dos calles)": 14, "Municipio": 22, "Google Maps": 15,
               "Coordenadas (lat, lon)": 24, "Ranking": 9}
     for k, nombre in enumerate(tabla.columns, start=1):
         letra = get_column_letter(k)
@@ -385,7 +385,7 @@ def main() -> None:
     d = pd.read_parquet(rutas.ATUS_ZMM_LIMPIO)
     cruces, calles = construir_tabla(d)
     escribir_excel(cruces, calles, SALIDA)
-    print(f"{len(cruces):,} cruces y {len(calles):,} calles sin cruce -> "
+    print(f"{len(cruces):,} intersecciones y {len(calles):,} calles sin intersección -> "
           f"{SALIDA.relative_to(rutas.RAIZ)}")
 
 
