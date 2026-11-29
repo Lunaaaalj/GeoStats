@@ -14,7 +14,7 @@ Veinte láminas verticales de **1080 × 1350** (4:5), todas generadas aquí:
 | 08 | Calendario hora × día | `08_hora_y_dia.png` |
 | 09 | Es de corredor, no de esquina | `09_corredores.png` |
 | 10 | Dónde cuestan vidas (flujo) | `10_costo_humano.png` |
-| 11 | Mil cruces explican el 40 % (tabla) | `11_concentracion.png` |
+| 11 | Mil intersecciones explican el 40 % (tabla) | `11_concentracion.png` |
 | 12 | Tienen nombre y apellido | `12_nombre_y_apellido.png` |
 | 13 | La tendencia en seis años | `13_tendencia.png` |
 | 14 | Pronóstico 2027 y municipios con más riesgo | `14_pronostico_2027.png` |

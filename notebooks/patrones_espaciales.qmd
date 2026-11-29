@@ -28,24 +28,24 @@ Las columnas en MAYÚSCULAS son del INEGI; las minúsculas las construye
 | § | Visual | Unidad |
 |---|---|---|
 | 1 | El quiebre del geocodificador en 2021 | Registro |
-| 2 | Curva de concentración de accidentes por cruce | Nodo |
+| 2 | Curva de concentración de accidentes por intersección | Nodo |
 | 3 | Mapa de puntos negros | Nodo |
 | 4 | Paneles pequeños por año | Rejilla |
-| 5 | Perfil de un corredor por cruce | Cruce |
+| 5 | Perfil de un corredor por intersección | Intersección |
 | 6 | Hora × día de la semana | Registro |
 | 7 | Hora × día por tipo de usuario vulnerable | Registro |
 | 8 | Rejilla hexagonal: proporción con víctimas | Rejilla 500 m |
 | 9 | Gi\* de Getis-Ord: agrupamiento con significancia | Rejilla 500 m |
 | 10 | DBSCAN: la versión que falla y la que sirve | Nodo |
-| 11 | Tipología de cruces: *k*-medias sobre el perfil | Nodo |
+| 11 | Tipología de intersecciones: *k*-medias sobre el perfil | Nodo |
 | 12 | Tabla de puntos negros con su tipo | Nodo |
 
-> **La unidad de análisis es el cruce, no el punto.** El 96.6 % de los registros
+> **La unidad de análisis es la intersección, no el punto.** El 96.6 % de los registros
 > tiene `ubicacion == "Intersección"`: esta base no es un patrón de puntos
 > continuo sobre el territorio, es un **conteo sobre nodos de la red viaria**. Una
 > superficie de densidad sobre los registros crudos contesta «¿dónde está la
-> ciudad?»; el conteo por nodo contesta «¿qué cruce es peligroso?», que es la
-> pregunta. «Cruce» designa aquí al nodo, no solo a los de ubicación
+> ciudad?»; el conteo por nodo contesta «¿qué intersección es peligroso?», que es la
+> pregunta. «Intersección» designa aquí al nodo, no solo a los de ubicación
 > «Intersección» (cifras en § 2). Todo el documento agrupa por `id_punto_4d` (10 m de tolerancia) por la
 > razón que demuestra el § 1.
 
@@ -281,12 +281,12 @@ print(f"{n_nodos:,} nodos | modal Intersección: {n_inter:,} | otra: {n_otro:,} 
       f"({100 * n_tip_otro / n_tip:.1f} %)")
 ```
 
-`{python} f"{n_nodos:,}"` cruces con accidentes registrados, 379,294 accidentes.
-El notebook llama «cruce» al nodo de 10 m con al menos un accidente registrado:
+`{python} f"{n_nodos:,}"` intersecciones con accidentes registrados, 379,294 accidentes.
+El notebook llama «intersección» al nodo de 10 m con al menos un accidente registrado:
 en `{python} f"{n_inter:,}"` la ubicación más frecuente es «Intersección» y en
-los otros `{python} f"{n_otro:,}"` es un tramo, camino o carretera. Los cruces
+los otros `{python} f"{n_otro:,}"` es un tramo, camino o carretera. Las intersecciones
 sin accidentes no aparecen en ATUS, de modo que los porcentajes de esta sección
-se miden sobre esos `{python} f"{n_nodos:,}"` y no sobre el total de cruces de la
+se miden sobre esos `{python} f"{n_nodos:,}"` y no sobre el total de intersecciones de la
 ZMM. Si estuvieran repartidos parejo no habría nada que mapear. La curva de
 concentración mide qué tan lejos está el reparto de la igualdad.
 
@@ -307,12 +307,12 @@ for pct_nodos in (1.8, 9.1):
     ax.plot([pct_nodos, pct_nodos], [0, y], color=OXIDO, lw=1.0, ls=":")
     ax.plot([0, pct_nodos], [y, y], color=OXIDO, lw=1.0, ls=":")
     ax.plot(pct_nodos, y, "o", ms=6, color=OXIDO, zorder=5)
-    ax.annotate(f"{pct_nodos} % de los cruces con\naccidentes registrados\nconcentra {y:.0f} % de los accidentes",
+    ax.annotate(f"{pct_nodos} % de las intersecciones con\naccidentes registrados\nconcentra {y:.0f} % de los accidentes",
                 (pct_nodos, y), textcoords="offset points", xytext=(10, -4),
                 fontsize=8.5, color=GRAFITO, family="monospace", va="top")
 
-ax.set_title("Concentración de accidentes por cruce, ZMM 2019-2024")
-ax.set_xlabel("% de los cruces con accidentes registrados,\nordenados de mayor a menor")
+ax.set_title("Concentración de accidentes por intersección, ZMM 2019-2024")
+ax.set_xlabel("% de las intersecciones con accidentes registrados,\nordenados de mayor a menor")
 ax.set_ylabel("% acumulado de accidentes")
 ax.set_xlim(0, 100)
 ax.set_ylim(0, 100)
@@ -320,23 +320,23 @@ pulir(ax)
 plt.show()
 
 resumen = pd.DataFrame({
-    "cruces": [50, 100, 250, 500, 1000, 2500, 5000],
+    "intersecciones": [50, 100, 250, 500, 1000, 2500, 5000],
 })
-resumen["% de cruces con accidentes"] = (100 * resumen.cruces / len(cuenta)).round(1)
+resumen["% de intersecciones con accidentes"] = (100 * resumen.intersecciones / len(cuenta)).round(1)
 resumen["% de accidentes"] = [round(100 * cuenta[:k].sum() / cuenta.sum(), 1)
-                              for k in resumen.cruces]
+                              for k in resumen.intersecciones]
 print(resumen.to_string(index=False))
 ```
 
-El 1.8 % de los cruces con accidentes registrados concentra el 40 % de los
+El 1.8 % de las intersecciones con accidentes registrados concentra el 40 % de los
 accidentes; el 9.1 %, el 68 %.
 Esa desigualdad es lo que hace que valga la pena un mapa de puntos negros en
 lugar de una política de cobertura uniforme.
 
-### ¿Son los mismos cruces todos los años?
+### ¿Son los mismos intersecciones todos los años?
 
 Un ranking de conteos siempre produce una cola alta, aunque el proceso sea
-puramente aleatorio: el cruce que salió alto un año baja al siguiente por pura
+puramente aleatorio: la intersección que salió alto un año baja al siguiente por pura
 reversión a la media. La única defensa es medir persistencia.
 
 ```{python}
@@ -350,15 +350,15 @@ tardio = d[d.ANIO.isin([2023, 2024])].id_punto_4d.value_counts()
 comunes = temprano.index.intersection(tardio.index)
 rho = temprano[comunes].corr(tardio[comunes], method="spearman")
 
-print("De los 200 cruces con más accidentes, en cuántos de los 6 años aparecen:")
+print("De las 200 intersecciones con más accidentes, en cuántos de los 6 años aparecen:")
 print(anios_presente.to_string())
 print(f"\nSolape de los 100 primeros, 2019-20 vs 2023-24: "
       f"{len(set(temprano.head(100).index) & set(tardio.head(100).index))} de 100")
-print(f"Correlación de rangos de Spearman sobre {len(comunes):,} cruces comunes: {rho:.3f}")
+print(f"Correlación de rangos de Spearman sobre {len(comunes):,} intersecciones comunes: {rho:.3f}")
 ```
 
 155 de los 200 aparecen los seis años y la correlación de rangos entre el primer
-y el último bienio es 0.62. **No es ruido: son los mismos cruces.** Con esto el
+y el último bienio es 0.62. **No es ruido: son los mismos intersecciones.** Con esto el
 mapa de la sección siguiente es una afirmación sostenible y no un artefacto del
 muestreo.
 
@@ -366,7 +366,7 @@ muestreo.
 
 ## 3. Mapa de puntos negros
 
-Burbuja por cruce, área proporcional al conteo. Sin superficie de densidad: el
+Burbuja por intersección, área proporcional al conteo. Sin superficie de densidad: el
 dato es discreto y se muestra discreto. Los 54,742 nodos con accidentes registrados, en gris, dibujan la
 ciudad; los 300 primeros, en azul, son el objeto de interés.
 
@@ -383,18 +383,18 @@ insignias(ax, nodos.x[:10], nodos.y[:10])
 for muestra in (100, 400, 1000):
     ax.scatter([], [], s=muestra / 3.4, c=AZUL, alpha=0.5, edgecolors=BLANCO,
                linewidths=0.5, label=f"{muestra:,} accidentes")
-ax.scatter([], [], s=6, c=FONDO_PTS, label=f"los otros {len(nodos)-TOP:,} cruces con accidentes")
+ax.scatter([], [], s=6, c=FONDO_PTS, label=f"los otros {len(nodos)-TOP:,} intersecciones con accidentes")
 ax.legend(loc="upper right", labelspacing=1.4, borderpad=0.9,
           handletextpad=1.4, title="Accidentes 2019-2024")
-ax.set_title(f"Los {TOP} cruces con más accidentes, ZMM 2019-2024\n"
+ax.set_title(f"Los {TOP} intersecciones con más accidentes, ZMM 2019-2024\n"
              "numerados, los 10 primeros", pad=10)
 plt.show()
 
 leyenda = nodos.head(10).reset_index(drop=True)
 leyenda.index += 1
-leyenda["cruce"] = (leyenda.calle1_norm.str.title() + " × "
+leyenda["intersección"] = (leyenda.calle1_norm.str.title() + " × "
                     + leyenda.calle2_norm.str.title())
-print(leyenda[["cruce", "NOM_MUN", "n"]]
+print(leyenda[["intersección", "NOM_MUN", "n"]]
       .rename(columns={"NOM_MUN": "municipio", "n": "accidentes"}).to_string())
 ```
 
@@ -446,8 +446,8 @@ el confinamiento, 71,321 en 2024), no el lugar.
 
 ## 5. Perfil de un corredor
 
-Un mapa dice «esta avenida está mal». Un perfil por cruce dice «estos cuatro
-cruces están mal», que ya es accionable. Se elige la vialidad con más accidentes
+Un mapa dice «esta avenida está mal». Un perfil por intersección dice «estos cuatro
+intersecciones están mal», que ya es accionable. Se elige la vialidad con más accidentes
 contando las dos columnas de calle, y se desagrega por la vialidad que cruza.
 
 ```{python}
@@ -605,7 +605,7 @@ print(f"Spearman distancia al centro vs tasa:     {pd.Series(distancia).corr(pd.
 
 Del centro a la periferia la proporción con víctimas sube de 5.3 % a 9.8 %
 mientras el volumen por celda cae de 327 a 80 accidentes, y la correlación de
-rangos entre conteo y tasa es **negativa** (−0.24). Los cruces saturados producen
+rangos entre conteo y tasa es **negativa** (−0.24). Las intersecciones saturados producen
 muchos accidentes de baja energía; los tramos periféricos, pocos y graves. Un
 ranking por conteo y un ranking por tasa señalan ciudades distintas, y las dos
 lecturas son ciertas — lo que no se puede es leer el § 3 como un mapa de
@@ -613,7 +613,7 @@ gravedad.
 
 > **Los fallecimientos no admiten este tratamiento.** 1,075 muertos en seis años,
 > repartidos en 982 nodos, con un máximo de 4 en un solo nodo. No hay masa para
-> una tasa de mortalidad por celda ni para un «cruce más letal»: cualquier
+> una tasa de mortalidad por celda ni para un «intersección más letal»: cualquier
 > ranking así sería ruido ordenado.
 
 ---
@@ -696,7 +696,7 @@ Dos decisiones que hay que declarar porque cambian el resultado:
 
 DBSCAN sobre ubicaciones de accidentes es el reflejo obvio y, tal cual, **no
 funciona**. En una conurbación los accidentes forman una mancha continua: con
-cualquier `eps` que agrupe cruces vecinos, el algoritmo encadena la ciudad
+cualquier `eps` que agrupe intersecciones vecinas, el algoritmo encadena la ciudad
 entera en un solo grupo. Vale la pena mostrarlo en lugar de esconderlo.
 
 ```{python}
@@ -713,7 +713,7 @@ print(f"  el segundo:      {tam.iloc[1]:,} accidentes")
 
 El grupo mayor absorbe el 73 % de los accidentes: es el contorno de la
 conurbación, no una zona de riesgo. El arreglo no es mover `eps`, es **cambiar el
-universo**: agrupar solo los cruces que ya son puntos negros. Entonces los
+universo**: agrupar solo las intersecciones que ya son puntos negros. Entonces los
 grupos son corredores de puntos negros, que es el objeto que el § 3 deja ver.
 
 ```{python}
@@ -722,7 +722,7 @@ pn2 = nodos[nodos.n >= UMBRAL].copy()
 pn2["corredor"] = DBSCAN(eps=300, min_samples=3).fit_predict(pn2[["x", "y"]].to_numpy())
 
 corr = (pn2[pn2.corredor >= 0].groupby("corredor")
-        .agg(accidentes=("n", "sum"), cruces=("n", "size"),
+        .agg(accidentes=("n", "sum"), intersecciones=("n", "size"),
              x=("x", "mean"), y=("y", "mean"),
              municipio=("NOM_MUN", lambda s: s.mode().iat[0]))
         .sort_values("accidentes", ascending=False))
@@ -746,7 +746,7 @@ ejes[0].scatter(nodos.x[~es_mayor], nodos.y[~es_mayor], s=2, c=FONDO_PTS,
                 linewidths=0, zorder=3)
 ejes[0].scatter(nodos.x[es_mayor], nodos.y[es_mayor], s=2, c=ROJO, alpha=0.5,
                 linewidths=0, zorder=4)
-ejes[0].set_title(f"No sirve: DBSCAN ponderado sobre los 54,742 cruces con accidentes registrados\n"
+ejes[0].set_title(f"No sirve: DBSCAN ponderado sobre las 54,742 intersecciones con accidentes registrados\n"
                   f"un grupo encadena {100*tam.iloc[0]/N:.0f} % de los accidentes",
                   fontsize=10, color=GRAFITO, loc="left", pad=8)
 
@@ -758,7 +758,7 @@ for cid, r in corr.iterrows():
     ejes[1].fill(xs, ys, facecolor=AZUL, alpha=0.35, edgecolor=AZUL,
                  linewidth=1.1, zorder=4)
 insignias(ejes[1], corr.x[:10], corr.y[:10])
-ejes[1].set_title(f"Sirve: DBSCAN sobre los {len(pn2):,} cruces con ≥ {UMBRAL} accidentes\n"
+ejes[1].set_title(f"Sirve: DBSCAN sobre los {len(pn2):,} intersecciones con ≥ {UMBRAL} accidentes\n"
                   f"{len(corr)} corredores, el mayor con {corr.accidentes.iloc[0]:,} accidentes",
                   fontsize=10, color=GRAFITO, loc="left", pad=8)
 
@@ -768,26 +768,26 @@ plt.show()
 
 ranking = corr.head(10).reset_index(drop=True)
 ranking.index += 1
-print(ranking[["via", "municipio", "cruces", "accidentes"]]
+print(ranking[["via", "municipio", "intersecciones", "accidentes"]]
       .rename(columns={"via": "vialidad dominante"}).to_string())
 ```
 
-> **Qué aporta DBSCAN sobre el § 3.** El mapa de burbujas ordena cruces; esto
+> **Qué aporta DBSCAN sobre el § 3.** El mapa de burbujas ordena intersecciones; esto
 > ordena **corredores**, que es la unidad en que se interviene una avenida. Un
-> corredor de 9 cruces con 4,800 accidentes pesa más que el cruce individual más
+> corredor de 9 intersecciones con 4,800 accidentes pesa más que la intersección individual más
 > alto, y en el mapa de burbujas se lee como nueve puntos medianos.
 
 ---
 
-## 11. Tipología de cruces
+## 11. Tipología de intersecciones
 
-Lo que ni el conteo ni la densidad contestan: **dos cruces con el mismo número de
+Lo que ni el conteo ni la densidad contestan: **dos intersecciones con el mismo número de
 accidentes pueden ser problemas distintos**. Uno acumula alcances a la hora pico;
 otro atropella peatones; otro concentra choques contra objeto fijo de madrugada.
 Cada uno pide una intervención diferente, y esa diferencia está en el perfil, no
 en el volumen.
 
-Universo: los cruces con al menos 30 accidentes en seis años — 2,302 cruces,
+Universo: las intersecciones con al menos 30 accidentes en seis años — 2,302 intersecciones,
 54.6 % de todos los registros. Por debajo de eso un porcentaje sobre 8 accidentes
 no es un perfil. De esos nodos, `{python} f"{n_tip_otro:,}"` (`{python} f"{100 * n_tip_otro / n_tip:.1f}"` %)
 no tienen «Intersección» como ubicación más frecuente.
@@ -815,11 +815,11 @@ P = pd.DataFrame({
     "vehiculos": gs.n_vehiculos.mean(),
 })
 Z = StandardScaler().fit_transform(P[RASGOS])
-print(f"{len(P):,} cruces × {len(RASGOS)} rasgos | "
+print(f"{len(P):,} intersecciones × {len(RASGOS)} rasgos | "
       f"{P.n.sum():,} accidentes = {100*P.n.sum()/N:.1f} % de la base")
 ```
 
-El volumen **no** entra como rasgo: si entrara, *k*-medias separaría cruces
+El volumen **no** entra como rasgo: si entrara, *k*-medias separaría intersecciones
 grandes de chicos, que es lo que ya hace el § 3. Los rasgos son todos
 composicionales, así que los grupos son tipos de problema, no tamaños.
 
@@ -848,11 +848,11 @@ for k, s in zip(ks, siluetas):
 
 > **La silueta es baja y hay que decirlo.** El máximo está en *k* = 2 con 0.28 y
 > *k* = 4 da 0.21. Con esos valores **no hay grupos naturales bien separados**:
-> el perfil de un cruce es continuo y la partición es una discretización útil,
+> el perfil de una intersección es continuo y la partición es una discretización útil,
 > no un descubrimiento de categorías latentes. Se elige *k* = 4 porque *k* = 2
 > solo separa «con víctimas / sin víctimas» —que ya es una columna— y porque los
 > cuatro centroides de *k* = 4 son interpretables y estables entre semillas. Si
-> este documento reportara *k* = 4 como «los cuatro tipos de cruce de Monterrey»
+> este documento reportara *k* = 4 como «los cuatro tipos de intersección de Monterrey»
 > estaría sobrevendiendo una silueta de 0.21.
 
 ### Los cuatro perfiles
@@ -898,16 +898,16 @@ for i in range(K):
         ax.text(j, i, f"{v:+.1f}", ha="center", va="center", fontsize=7.5,
                 family="monospace", weight="bold",
                 color=BLANCO if abs(v) > 0.6 * lim else GRAFITO)
-ax.set_title("Perfil de cada tipo, en desviaciones estándar respecto al cruce promedio")
+ax.set_title("Perfil de cada tipo, en desviaciones estándar respecto a la intersección promedio")
 barra = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
 barra.set_label("desv. est.", size=8.5)
 barra.outline.set_visible(False)
 plt.show()
 
 tabla = pd.DataFrame({
-    "cruces": P.tipo.value_counts(),
+    "intersecciones": P.tipo.value_counts(),
     "accidentes": P.groupby("tipo").n.sum(),
-    "accid./cruce": P.groupby("tipo").n.mean().round(0),
+    "accid./intersección": P.groupby("tipo").n.mean().round(0),
 })
 for r in RASGOS[:-1]:
     tabla[r] = (100 * P.groupby("tipo")[r].mean()).round(1)
@@ -916,7 +916,7 @@ print(tabla.loc[centroides.index].to_string())
 ```
 
 Esta es la única escala **divergente** del documento, y le corresponde: el dato
-es la distancia al promedio, tiene signo, y el gris del centro es el cruce
+es la distancia al promedio, tiene signo, y el gris del centro es la intersección
 promedio. Azul por debajo, rojo por encima.
 
 ### Dónde está cada tipo
@@ -935,11 +935,11 @@ for ax, tipo in zip(ejes.ravel(), centroides.index):
     lienzo_mapa(ax, EXT, escala_km=10, fondo=FONDO)
     ax.scatter(sub.x, sub.y, s=sub.n / 7, c=AZUL, alpha=0.6, edgecolors=BLANCO,
                linewidths=0.4, zorder=4)
-    ax.set_title(f"{tipo}\n{len(sub):,} cruces · {sub.n.sum():,} accidentes",
+    ax.set_title(f"{tipo}\n{len(sub):,} intersecciones · {sub.n.sum():,} accidentes",
                  fontsize=10, color=GRAFITO, loc="left", pad=6)
 
-fig.suptitle("Tipología de cruces, un panel por tipo "
-             "(área proporcional a los accidentes del cruce)",
+fig.suptitle("Tipología de intersecciones, un panel por tipo "
+             "(área proporcional a los accidentes de la intersección)",
              color=ROJO, size=11.5, weight="bold", x=0.065, ha="left", y=0.965)
 plt.show()
 
@@ -950,9 +950,9 @@ print(P.groupby("tipo").dist_centro.agg(["mean", "median"]).round(1)
 
 comp = (pd.crosstab(P.NOM_MUN, P.tipo, normalize="index").mul(100).round(1)
         [list(centroides.index)])
-print(f"\nComposición por municipio, en % de los cruces del municipio con "
+print(f"\nComposición por municipio, en % de las intersecciones del municipio con "
       f"{MINIMO}+ accidentes "
-      f"({len(comp)} de 18 municipios tienen al menos un cruce con "
+      f"({len(comp)} de 18 municipios tienen al menos una intersección con "
       f"{MINIMO}+ accidentes):")
 print(comp.sort_values(centroides.index[1], ascending=False).to_string())
 ```
@@ -961,12 +961,12 @@ Los tipos tienen **geografía**, y la distancia al centroide lo mide: el alto
 flujo con daños materiales ocupa el primer anillo (6.7 km de media), mientras la
 pérdida de control nocturna se va a la periferia y a los accesos carreteros
 (10.6 km). El corredor de motocicleta queda en medio, extendido hacia el norte
-—Escobedo tiene el 54.5 % de sus cruces con 30+ accidentes en ese tipo y Ciénega de Flores el
+—Escobedo tiene el 54.5 % de sus intersecciones con 30+ accidentes en ese tipo y Ciénega de Flores el
 90.9 %—, y la exposición de peatón y ciclista se concentra donde la red mezcla
-tránsito rápido con actividad a pie: Juárez, 57.1 % de sus cruces con 30+ accidentes.
+tránsito rápido con actividad a pie: Juárez, 57.1 % de sus intersecciones con 30+ accidentes.
 
 La partición depende de la semilla mucho menos de lo que sugiere una silueta de
-0.21, porque lo inestable son los cruces de frontera y no los centroides:
+0.21, porque lo inestable son las intersecciones de frontera y no los centroides:
 
 ```{python}
 for semilla in (1, 7, 42):
@@ -979,7 +979,7 @@ for semilla in (1, 7, 42):
     nombres[perf.moto.drop(index=list(nombres)).idxmax()] = "Corredor de motocicleta"
     nombres[(set(perf.index) - set(nombres)).pop()] = "Alto flujo, daños materiales"
     coincide = 100 * (pd.Series(otra.labels_, index=P.index).map(nombres) == P.tipo).mean()
-    print(f"semilla {semilla:>2}: {coincide:.1f} % de los cruces con 30+ accidentes conserva su tipo")
+    print(f"semilla {semilla:>2}: {coincide:.1f} % de las intersecciones con 30+ accidentes conserva su tipo")
 ```
 
 ---
@@ -1005,14 +1005,14 @@ def corto(s, ancho=26):
     return s if len(s) <= ancho else s[:ancho - 1] + "…"
 
 tabla_final = P.assign(
-    cruce=[f"{corto(a)} × {corto(b)}" for a, b in zip(P.calle1_norm, P.calle2_norm)],
+    intersección=[f"{corto(a)} × {corto(b)}" for a, b in zip(P.calle1_norm, P.calle2_norm)],
     **{"% víct.": (100 * P.victimas).round(1),
        "% moto": (100 * P.moto).round(1),
        "% madr.": (100 * P.madrugada).round(1)},
 ).rename(columns={"n": "accid.", "NOM_MUN": "municipio"})
 
-COLS = ["cruce", "municipio", "accid.", "% víct.", "% moto", "% madr.", "tipo"]
-print("Los 15 cruces con más accidentes de la ZMM, 2019-2024\n")
+COLS = ["intersección", "municipio", "accid.", "% víct.", "% moto", "% madr.", "tipo"]
+print("Las 15 intersecciones con más accidentes de la ZMM, 2019-2024\n")
 print(tabla_final.sort_values("accid.", ascending=False).head(15)[COLS]
       .to_string(index=False))
 ```
@@ -1020,7 +1020,7 @@ print(tabla_final.sort_values("accid.", ascending=False).head(15)[COLS]
 Un ranking por volumen está dominado por un solo tipo: **13 de los 15 son «alto
 flujo, daños materiales»**, que es tautológico —el tipo se definió, entre otras
 cosas, por tener muchos accidentes leves—. El ranking útil es **dentro de cada
-tipo**, porque ahí cada fila compite contra cruces que comparten el problema.
+tipo**, porque ahí cada fila compite contra intersecciones que comparten el problema.
 
 ```{python}
 for tipo in centroides.index:
@@ -1030,9 +1030,9 @@ for tipo in centroides.index:
 ```
 
 > **Caso frontera, para no leer la tabla como un veredicto.** Garza Sada ×
-> Lázaro Cárdenas, el segundo cruce con más accidentes de la ZMM, cae en
+> Lázaro Cárdenas, el segundo intersección con más accidentes de la ZMM, cae en
 > «pérdida de control nocturna» con apenas 7.6 % de madrugada. Con silueta 0.21
-> eso es exactamente lo que se advirtió en el § 11: los cruces que quedan entre
+> eso es exactamente lo que se advirtió en el § 11: las intersecciones que quedan entre
 > dos centroides se asignan a uno de ellos y la etiqueta individual no es
 > evidencia. Los agregados por tipo son estables; la fila suelta, no.
 
@@ -1044,14 +1044,14 @@ Lo que este documento **no** puede afirmar, con el dato que hay:
 
 | Límite | Por qué |
 |---|---|
-| **No hay tasa de riesgo, solo conteos** | Falta el denominador de exposición: aforo vehicular, longitud de vialidad, población. Un cruce con más accidentes puede ser solo un cruce con más coches. Sin eso, cualquier modelo de conteo (Poisson, binomial negativa) predice «dónde hay tráfico» y no «dónde hay riesgo». Por eso este documento no ajusta ninguno |
+| **No hay tasa de riesgo, solo conteos** | Falta el denominador de exposición: aforo vehicular, longitud de vialidad, población. Una intersección con más accidentes puede ser solo una intersección con más coches. Sin eso, cualquier modelo de conteo (Poisson, binomial negativa) predice «dónde hay tráfico» y no «dónde hay riesgo». Por eso este documento no ajusta ninguno |
 | **No hay contornos ni mapa base** | `data/raw/` no trae el marco geoestadístico del INEGI. Falta el polígono municipal y el AGEB para unir por `CVE_MUN`, y sin población de 2020 no hay accidentes por habitante ni coropletas |
 | **No se comparan municipios en los campos del conductor** | La tasa de captura de `ALIENTO`, `EDAD` y `CINTURON` va de 10.4 % en San Pedro a 100 % en Monterrey (`limpieza.tasa_captura`). Un mapa de «% con aliento alcohólico» sería un mapa de práctica administrativa. Por eso `aliento_alcoholico` no entra a la tipología |
-| **La tipología es una discretización, no un descubrimiento** | Silueta 0.21 con *k* = 4. Los perfiles son interpretables y estables, pero el espacio es continuo: hay cruces en la frontera entre dos tipos y la asignación de esos es arbitraria |
+| **La tipología es una discretización, no un descubrimiento** | Silueta 0.21 con *k* = 4. Los perfiles son interpretables y estables, pero el espacio es continuo: hay intersecciones en la frontera entre dos tipos y la asignación de esos es arbitraria |
 | **Gi\* depende de la banda y del universo** | Con `banda = 1.5 km` y universo «celdas con ≥ 1 accidente». Otra banda da otro número de celdas significativas; el patrón grueso es robusto, el conteo exacto no |
 | **La mortalidad no se modela** | 1,075 fallecimientos en 982 nodos, máximo 4 por nodo. No hay masa para nada por debajo del nivel municipal |
 
 Lo siguiente que desbloquearía análisis, en orden de rendimiento: **marco
 geoestadístico del INEGI** (contornos, AGEB, población 2020) → tasas y coropletas;
-**aforos vehiculares** → riesgo real por cruce; `contextily` → mapa base;
+**aforos vehiculares** → riesgo real por intersección; `contextily` → mapa base;
 `libpysal` + `esda` → Moran local y el resto de la caja de herramientas espacial.

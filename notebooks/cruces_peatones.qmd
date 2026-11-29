@@ -1,5 +1,5 @@
 ---
-title: Los 10 cruces con más fatalidades a peatones — ATUS ZMM
+title: Las 10 intersecciones con más fatalidades a peatones — ATUS ZMM
 lang: es
 format:
   html:
@@ -10,11 +10,11 @@ format:
 jupyter: python3
 ---
 
-Qué cruces de la Zona Metropolitana de Monterrey concentran más hechos de
+Qué intersecciones de la Zona Metropolitana de Monterrey concentran más hechos de
 tránsito en los que un peatón o un ciclista fue arrollado o murió, 2019-2024.
-Una ficha por cruce: su nombre, cuántos hechos de tránsito tiene, qué parte
+Una ficha por intersección: su nombre, cuántos hechos de tránsito tiene, qué parte
 de ellos le pegó a alguien a pie o en bicicleta, cómo se reparten por
-trimestre, la foto satelital y el lugar que ocupa entre los cruces con accidentes registrados.
+trimestre, la foto satelital y el lugar que ocupa entre las intersecciones con accidentes registrados.
 
 Fuente: `data/processed/atus_zmm_limpio.parquet` (se genera con
 `uv run limpiar-atus`). El mismo notebook escribe la página
@@ -26,12 +26,12 @@ muestra las mismas fichas con el estilo de la presentación.
 | § | Tema |
 |---|---|
 | 1 | La unión: qué cuenta como hecho de peatón o ciclista |
-| 2 | La tabla de cruces |
-| 3 | El ranking: los 10 cruces |
-| 4 | Una ficha por cruce |
+| 2 | La tabla de intersecciones |
+| 3 | El ranking: las 10 intersecciones |
+| 4 | Una ficha por intersección |
 | 5 | La página HTML |
 
-> **La unidad es el cruce, como en `patrones_espaciales.qmd`.** Un cruce es un
+> **La unidad es la intersección, como en `patrones_espaciales.qmd`.** Una intersección es un
 > nodo `id_punto_4d` (10 m de tolerancia) cuya ubicación más frecuente es
 > «Intersección». Su nombre es el par de vialidades que más veces aparece en
 > sus partes.
@@ -117,7 +117,7 @@ def pct(x) -> str:
 
 ## 1. La unión: qué cuenta como hecho de peatón o ciclista
 
-El ranking se define con **una sola cuenta por cruce**: cuántos de sus hechos de
+El ranking se define con **una sola cuenta por intersección**: cuántos de sus hechos de
 tránsito caen en la unión de dos conjuntos.
 
 - **Hecho con peatón**: un atropellamiento (`TIPACCID == 2`) **o** cualquier
@@ -128,7 +128,7 @@ tránsito caen en la unión de dos conjuntos.
 La unión se cuenta **por hecho, no por condición**. Un atropellamiento con un
 peatón fallecido cumple las dos condiciones del primer conjunto y cuenta una
 vez; un hecho con un peatón y un ciclista también cuenta una vez. Si se
-sumaran las condiciones, un cruce con pocos atropellamientos fatales subiría
+sumaran las condiciones, una intersección con pocos atropellamientos fatales subiría
 por contar dos veces cada uno.
 
 La segunda condición de cada conjunto no es redundante: hay defunciones de
@@ -154,16 +154,16 @@ print(f"Defunciones de peatón o ciclista (personas): {miles(d.defunciones_pc.su
 
 ---
 
-## 2. La tabla de cruces
+## 2. La tabla de intersecciones
 
 Una fila por nodo. Se quedan los nodos que son intersección: los tramos sin
-cruce, los caminos rurales y las carreteras no son cruces, aunque tengan
+intersección, los caminos rurales y las carreteras no son intersecciones, aunque tengan
 hechos de tránsito.
-Los cruces sin accidentes no aparecen en ATUS: todo porcentaje «de los
-cruces» tiene como denominador los cruces con accidentes registrados, no el
-total de cruces de la ZMM.
+Las intersecciones sin accidentes no aparecen en ATUS: todo porcentaje «de los
+intersecciones» tiene como denominador las intersecciones con accidentes registrados, no el
+total de intersecciones de la ZMM.
 
-El nombre: el INEGI captura el mismo cruce de varias formas («Avenida Cristóbal
+El nombre: el INEGI captura el misma intersección de varias formas («Avenida Cristóbal
 Colón» y «Cristóbal Colón»; a veces con las calles en orden inverso). Se quita
 el genérico, se ordena el par y se queda el que más veces aparece.
 
@@ -221,29 +221,29 @@ n_fuera = int((alguna & (nodos.ubicacion != "Intersección")).sum())
 # Empates comparten el lugar más alto (método «min»), como en una tabla deportiva.
 cruces["lugar_total"] = cruces.total.rank(ascending=False, method="min").astype(int)
 
-print(f"{miles(len(nodos))} nodos -> {miles(len(cruces))} cruces con accidentes registrados "
+print(f"{miles(len(nodos))} nodos -> {miles(len(cruces))} intersecciones con accidentes registrados "
       f"({pct(100 * cruces.total.sum() / N)} de los hechos de tránsito)")
-print(f"Cruces con al menos un hecho de peatón o ciclista: "
+print(f"Intersecciones con al menos un hecho de peatón o ciclista: "
       f"{miles((cruces.union > 0).sum())}")
 con_def = cruces.defunciones[cruces.defunciones > 0]
-print(f"Cruces con al menos una defunción de peatón o ciclista: {miles(len(con_def))}; "
+print(f"Intersecciones con al menos una defunción de peatón o ciclista: {miles(len(con_def))}; "
       f"por número de defunciones: {con_def.value_counts().sort_index().to_dict()}")
 ```
 
-El cruce se define por la ubicación más frecuente del nodo («Intersección»): un
+La intersección se define por la ubicación más frecuente del nodo («Intersección»): un
 nodo con algún accidente en intersección pero otra ubicación modal queda fuera,
 `{python} f"{n_fuera:,}"` nodos.
 
-Las defunciones solas no alcanzan para ordenar: casi todos los cruces con
+Las defunciones solas no alcanzan para ordenar: casi todas las intersecciones con
 alguna tienen una sola, y el máximo de la ZMM es tres. Ordenar solo por
 muertes daría cientos de empates en el primer lugar. Por eso la cuenta que
 ordena es la unión, y las defunciones entran como desempate.
 
 ---
 
-## 3. El ranking: los 10 cruces
+## 3. El ranking: las 10 intersecciones
 
-Orden: hechos en la unión, de mayor a menor. Si dos cruces empatan, desempata
+Orden: hechos en la unión, de mayor a menor. Si dos intersecciones empatan, desempata
 primero quien tiene más defunciones de peatón o ciclista (el título promete
 fatalidades) y luego quien tiene más hechos de tránsito.
 
@@ -265,12 +265,12 @@ print(f"Corte: el lugar 10 tiene {corte10} hechos en la unión; el 11, {corte11}
          else "Hay empate en la frontera: decide el desempate."))
 print(f"Los 10 suman {miles(top.union.sum())} hechos de peatón o ciclista: "
       f"{pct(100 * top.union.sum() / d.union.sum())} de la ZMM en "
-      f"{100 * 10 / len(cruces):.2f} % de los cruces con accidentes registrados.\n")
+      f"{100 * 10 / len(cruces):.2f} % de las intersecciones con accidentes registrados.\n")
 
 tabla = top[["nombre", "municipio", "union", "pct_union", "peatones", "ciclistas",
              "defunciones", "total", "lugar_total"]].copy()
 tabla["pct_union"] = tabla.pct_union.map(pct)
-tabla.columns = ["cruce", "municipio", "unión", "% unión", "peatón", "ciclista",
+tabla.columns = ["intersección", "municipio", "unión", "% unión", "peatón", "ciclista",
                  "defunciones", "hechos", "lugar por hechos"]
 print(tabla.set_index(top.lugar).to_string())
 ```
@@ -278,7 +278,7 @@ print(tabla.set_index(top.lugar).to_string())
 ```{python}
 fig, ax = plt.subplots(figsize=(8.2, 4.4))
 y = np.arange(10)[::-1]
-ax.barh(y, top.total, color=AZUL, height=0.62, label="hechos de tránsito del cruce")
+ax.barh(y, top.total, color=AZUL, height=0.62, label="hechos de tránsito de la intersección")
 ax.barh(y, top.union, color=ROJO, height=0.62, label="con peatón o ciclista (la unión)")
 for yy, (_, r) in zip(y, top.iterrows()):
     # Dos piezas, una en cada color; la segunda se corre lo que mide la primera
@@ -291,7 +291,7 @@ for yy, (_, r) in zip(y, top.iterrows()):
 ax.set_xlim(0, top.total.max() * 1.35)
 ax.set_yticks(y, [f"{r.lugar}. {r.nombre}" for _, r in top.iterrows()], fontsize=8)
 ax.set_xlabel("hechos de tránsito, 2019-2024")
-ax.set_title("Los 10 cruces con más hechos de peatón o ciclista, ZMM 2019-2024")
+ax.set_title("Las 10 intersecciones con más hechos de peatón o ciclista, ZMM 2019-2024")
 ax.legend(loc="lower right")
 pulir(ax)
 for etiqueta in ax.get_yticklabels():
@@ -299,15 +299,15 @@ for etiqueta in ax.get_yticklabels():
 plt.show()
 ```
 
-El rojo es lo que ordena; el azul es el tamaño del cruce. Por eso el orden no
-coincide con el lugar por hechos de tránsito: un cruce con pocos hechos pero
+El rojo es lo que ordena; el azul es el tamaño de la intersección. Por eso el orden no
+coincide con el lugar por hechos de tránsito: una intersección con pocos hechos pero
 muchos de ellos contra peatones sube; uno saturado de choques entre vehículos
 no.
 
 ### Por municipio
 
 La página deja elegir un municipio. El orden es el mismo, restringido a los
-cruces del municipio; entran solo los que tienen al menos un hecho en la
+intersecciones del municipio; entran solo los que tienen al menos un hecho en la
 unión, así que un municipio con pocos puede tener menos de diez.
 
 ```{python}
@@ -315,7 +315,7 @@ MUNICIPIOS = sorted(d.NOM_MUN.unique())
 por_mun = {m: orden[(orden.municipio == m) & (orden.union > 0)].head(10) for m in MUNICIPIOS}
 
 resumen_mun = pd.DataFrame({
-    "cruces con unión": [int(((cruces.municipio == m) & (cruces.union > 0)).sum()) for m in MUNICIPIOS],
+    "intersecciones con unión": [int(((cruces.municipio == m) & (cruces.union > 0)).sum()) for m in MUNICIPIOS],
     "hechos en la unión": [int(d.union[d.NOM_MUN == m].sum()) for m in MUNICIPIOS],
     "en la página": [len(por_mun[m]) for m in MUNICIPIOS],
     "lugar 1 (unión)": [int(por_mun[m].union.iloc[0]) if len(por_mun[m]) else 0 for m in MUNICIPIOS],
@@ -325,19 +325,19 @@ print(resumen_mun.to_string())
 
 ---
 
-## 4. Una ficha por cruce
+## 4. Una ficha por intersección
 
 Cada ficha trae:
 
 - **La unión**: hechos con peatón o ciclista y qué porcentaje son de los hechos
-  de tránsito del cruce. Es la cifra que define el lugar.
-- **Hechos de tránsito** totales del cruce en los seis años, y cuántos hubo en
+  de tránsito de la intersección. Es la cifra que define el lugar.
+- **Hechos de tránsito** totales de la intersección en los seis años, y cuántos hubo en
   cada año.
 - **Peatones** y **ciclistas**: cuántos hechos y qué porcentaje del total. Su
   suma puede pasar de la unión si algún hecho tuvo a los dos.
 - **Hechos por trimestre**, 2019 T1 a 2024 T4.
-- **La foto satelital** del cruce y su ubicación en la ZMM.
-- **Lugar por hechos de tránsito** entre los cruces de la ZMM con accidentes registrados.
+- **La foto satelital** de la intersección y su ubicación en la ZMM.
+- **Lugar por hechos de tránsito** entre las intersecciones de la ZMM con accidentes registrados.
 
 ```{python}
 anios = list(range(2019, 2025))
@@ -359,13 +359,13 @@ for k in en_pagina:
         "trim_total": s.groupby("trimestre").size().reindex(trimestres, fill_value=0).astype(int).tolist(),
         "trim_union": s[s.union].groupby("trimestre").size().reindex(trimestres, fill_value=0).astype(int).tolist(),
     }
-print(f"{len(en_pagina)} cruces distintos en la página")
+print(f"{len(en_pagina)} intersecciones distintas en la página")
 ```
 
 La foto satelital se descarga de Esri World Imagery con `contextily` (necesita
 red la primera vez; cada recorte se guarda en `data/processed/satelite/` y los
 renders siguientes lo leen de ahí). Se recorta centrada en
-el cruce, 240 × 160 m, para que el aro rojo del centro caiga siempre sobre él.
+la intersección, 240 × 160 m, para que el aro rojo del centro caiga siempre sobre él.
 
 ```{python}
 SATELITE = cx.providers.Esri.WorldImagery
@@ -393,13 +393,13 @@ def satelite(k: str, lon: float, lat: float) -> Image.Image:
         except requests.exceptions.RequestException:
             time.sleep(5 * 2 ** intento)
     else:
-        raise RuntimeError(f"Esri no respondió para el cruce {k}")
+        raise RuntimeError(f"Esri no respondió para la intersección {k}")
     foto.save(archivo, quality=92)
     return foto
 
 
 def _satelite(lon: float, lat: float) -> Image.Image:
-    """Foto satelital centrada en el cruce, ANCHO_M x ALTO_M metros reales."""
+    """Foto satelital centrada en la intersección, ANCHO_M x ALTO_M metros reales."""
     x, y = a_mercator.transform(lon, lat)
     # Web Mercator infla las distancias por 1/cos(lat): se corrige para que los
     # metros del recorte sean metros sobre el terreno.
@@ -420,7 +420,7 @@ print(f"{len(fotos)} fotos de {fotos[top.index[0]].size[0]} x {fotos[top.index[0
 ```
 
 El mapa de ubicación usa las vialidades principales de OpenStreetMap que ya
-guarda la presentación, con los diez cruces y el de la ficha resaltado.
+guarda la presentación, con los diez intersecciones y el de la ficha resaltado.
 
 ```{python}
 VIAS = json.loads((rutas.RAIZ / "docs/presentacion/vialidades_zmm.json")
@@ -454,7 +454,7 @@ def ficha(k):
     fig.text(0.02, 0.975, f"{r.lugar}", fontsize=30, weight="bold", color=ROJO, va="top")
     fig.text(0.075, 0.97, r.nombre, fontsize=15, weight="bold", color=ROJO, va="top")
     fig.text(0.075, 0.925, f"{r.municipio}  ·  lugar {miles(r.lugar_total)} de "
-             f"{miles(len(cruces))} cruces con accidentes registrados",
+             f"{miles(len(cruces))} intersecciones con accidentes registrados",
              fontsize=9, color=GRAFITO, va="top", family="monospace")
 
     # Cifras
@@ -541,8 +541,8 @@ navegador. Las fotos y las tipografías van incrustadas, así que se abre con
 doble clic y funciona sin conexión (salvo la liga a Google Maps).
 
 La página trae una **vista por municipio** además de la de toda la ZMM. Cada
-vista lleva su resumen —cruces, hechos de tránsito y fallecidos, en total y
-con peatón o ciclista— y la lista de sus cruces. Los cruces se guardan una
+vista lleva su resumen —intersecciones, hechos de tránsito y fallecidos, en total y
+con peatón o ciclista— y la lista de sus intersecciones. Las intersecciones se guardan una
 sola vez y las vistas los citan por posición, porque se repiten entre vistas.
 
 ```{python}
@@ -620,9 +620,9 @@ print(f"docs/cruces_peatones/index.html: {len(html.encode('utf-8')) / 1e6:.2f} M
 
 | Limitación | Qué implica |
 |---|---|
-| **Conteos, no tasas** | No hay aforo peatonal ni vehicular por cruce. Un cruce del centro con mucha gente a pie tendrá más atropellamientos aunque no sea más peligroso por persona que cruza. |
-| **Las defunciones son pocas por cruce** | El máximo de la ZMM son tres defunciones de peatón o ciclista en un cruce en seis años (§ 2). El ranking se ordena por la unión y las defunciones solo desempatan: el título habla de fatalidades, pero el orden lo dan sobre todo los atropellamientos. |
-| **El nodo de 10 m** | Un cruce muy ancho (glorieta, cruce con lateral) puede repartirse en más de un nodo. La celda de abajo cuenta, para cada uno de los diez, los hechos de la unión que caen en otros nodos a menos de 40 m. |
+| **Conteos, no tasas** | No hay aforo peatonal ni vehicular por intersección. Una intersección del centro con mucha gente a pie tendrá más atropellamientos aunque no sea más peligroso por persona que cruza. |
+| **Las defunciones son pocas por intersección** | El máximo de la ZMM son tres defunciones de peatón o ciclista en una intersección en seis años (§ 2). El ranking se ordena por la unión y las defunciones solo desempatan: el título habla de fatalidades, pero el orden lo dan sobre todo los atropellamientos. |
+| **El nodo de 10 m** | Una intersección muy ancho (glorieta, intersección con lateral) puede repartirse en más de un nodo. La celda de abajo cuenta, para cada uno de los diez, los hechos de la unión que caen en otros nodos a menos de 40 m. |
 
 ```{python}
 # Comprobación de la limitación anterior: lo que se quedaría fuera de cada
@@ -633,7 +633,7 @@ for k, r in top.iterrows():
                     (d.LATITUD - r.lat) * 110_570)
     vecinos = d[(dist < 40) & (d.id_punto_4d != k)]
     cerca.append((r.lugar, r.nombre, int(r.union), int(vecinos.union.sum())))
-print(pd.DataFrame(cerca, columns=["lugar", "cruce", "unión", "unión en vecinos < 40 m"])
+print(pd.DataFrame(cerca, columns=["lugar", "intersección", "unión", "unión en vecinos < 40 m"])
       .set_index("lugar").to_string())
 ```
 | **La foto no es del periodo** | La imagen satelital es la vigente en Esri, no la de 2019-2024: puede mostrar obras o cambios posteriores. |

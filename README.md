@@ -105,22 +105,22 @@ abajo, y ahí es donde la gente sale peor parada.
 <tr>
 <td width="45%">
 
-**Los cruces se agrupan en cuatro perfiles**
+**Las intersecciones se agrupan en cuatro perfiles**
 
-De los 2,302 cruces con 30 o más hechos, uno agrupa por moto, otro por
+De las 2,302 intersecciones con 30 o más hechos, uno agrupa por moto, otro por
 pérdida de control nocturna contra objetos fijos, otro por peatones y
 ciclistas. El grupo más grande es el menos dañino por hecho; el más chico
 es el que manda gente al hospital.
 
 </td>
-<td width="55%"><img src="docs/imagenes/cuatro_perfiles.png" alt="Tabla de los cuatro perfiles de cruce según sus rasgos"></td>
+<td width="55%"><img src="docs/imagenes/cuatro_perfiles.png" alt="Tabla de los cuatro perfiles de intersección según sus rasgos"></td>
 </tr>
 <tr>
 <td width="45%">
 
 **El mapa casi no se mueve — y eso se puede anticipar**
 
-De los 200 peores cruces, 155 aparecen en los seis años. Un modelo
+De las 200 peores intersecciones, 155 aparecen en los seis años. Un modelo
 jerárquico bayesiano entrenado con 2019–2023 y probado a ciegas contra
 2024 falló el total metropolitano por solo 0.7 %. Para 2027 espera
 **74 mil** hechos de tránsito en la Zona Metropolitana.

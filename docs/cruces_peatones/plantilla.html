@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cruces más letales para peatones</title>
+<title>Intersecciones más letales para peatones</title>
 <style>
 /* ===========================================================================
-   GeoStats · Los 10 cruces con más fatalidades a peatones
+   GeoStats · Las 10 intersecciones con más fatalidades a peatones
    Misma identidad que la presentación: paleta de seis, Montserrat /
    Cormorant / Roboto Mono. Las gráficas se dibujan desde el JSON incrustado
    abajo; lo único que es imagen son las fotos satelitales.
    La genera notebooks/cruces_peatones.qmd: se edita esta plantilla, no index.html.
 
    Regla de color de toda la página: AZUL es el total (todos los hechos de
-   tránsito, todos los cruces con hechos registrados, todos los fallecidos); ROJO es lo que tiene
+   tránsito, todas las intersecciones con hechos registrados, todos los fallecidos); ROJO es lo que tiene
    peatón o ciclista.
    =========================================================================== */
 @font-face{font-family:"Montserrat";src:url({{FUENTE:montserrat}}) format("woff2");font-weight:100 900;font-display:swap}
@@ -237,7 +237,7 @@ section{margin-top:72px}
 
 <main class="pagina">
   <header>
-    <h1>Los 10 cruces con más fatalidades a peatones<span class="donde" id="donde"></span></h1>
+    <h1>Las 10 intersecciones con más fatalidades a peatones<span class="donde" id="donde"></span></h1>
     <p class="entrada" id="entrada"></p>
     <div class="resumen" id="resumen"></div>
   </header>
@@ -258,7 +258,7 @@ section{margin-top:72px}
         </div>
         <div class="dato frio">
           <div class="t">La unión decide el lugar</div>
-          <div class="txt">Cada hecho cuenta una vez aunque cumpla varias condiciones: un atropellamiento fatal no vale doble. Los cruces con más hechos en la unión son los de esta página.</div>
+          <div class="txt">Cada hecho cuenta una vez aunque cumpla varias condiciones: un atropellamiento fatal no vale doble. Las intersecciones con más hechos en la unión son las de esta página.</div>
         </div>
       </div>
     </div>
@@ -266,7 +266,7 @@ section{margin-top:72px}
 
   <section>
     <div class="ceja">El ranking</div>
-    <h2>Lo que ordena es el rojo, no el tamaño del cruce</h2>
+    <h2>Lo que ordena es el rojo, no el tamaño de la intersección</h2>
     <div class="ranking" id="ranking"></div>
   </section>
 
@@ -409,7 +409,7 @@ section{margin-top:72px}
     ocultar();
 
     $("donde").textContent = todos ? "Zona Metropolitana de Monterrey, 2019–2024" : `${V.nombre}, 2019–2024`;
-    document.title = todos ? "Cruces más letales para peatones" : `Cruces más letales para peatones · ${V.nombre}`;
+    document.title = todos ? "Intersecciones más letales para peatones" : `Intersecciones más letales para peatones · ${V.nombre}`;
 
     const suma = lista.reduce((a, c) => a + c.union, 0);
     $("entrada").innerHTML =
@@ -417,34 +417,34 @@ section{margin-top:72px}
       `${todos ? "la " + donde : donde} entre 2019 y 2024, <b class="rojo">${fmt(V.union)}</b> arrollaron o ` +
       `mataron a un peatón o a un ciclista. ` +
       (cuantos === 10
-        ? `Están repartidos en ${fmt(V.crucesUnion)} cruces, pero no parejo: estos diez concentran <b class="rojo">${fmt(suma)}</b>.`
+        ? `Están repartidos en ${fmt(V.crucesUnion)} intersecciones, pero no parejo: estas diez concentran <b class="rojo">${fmt(suma)}</b>.`
         : !V.union
           ? ""
-          : (cuantos === 1 ? "Solo un cruce tiene alguno, y es el de abajo"
-             : cuantos ? `Solo ${cuantos} cruces tienen alguno; aquí están todos`
-             : "Ninguno ocurrió en un cruce") +
-            // El resto ocurrió en tramos sin cruce, caminos rurales o carreteras.
+          : (cuantos === 1 ? "Solo una intersección tiene alguno, y es la de abajo"
+             : cuantos ? `Solo ${cuantos} intersecciones tienen alguno; aquí están todas`
+             : "Ninguno ocurrió en una intersección") +
+            // El resto ocurrió en tramos sin intersección, caminos rurales o carreteras.
             (cuantos && V.union > suma
-              ? `. Los otros ${fmt(V.union - suma)} ocurrieron fuera de un cruce: en tramos, caminos o carreteras.`
+              ? `. Los otros ${fmt(V.union - suma)} ocurrieron fuera de una intersección: en tramos, caminos o carreteras.`
               : "."));
 
     // Resumen: tres grupos (columnas) en dos filas (total y peatón o ciclista).
     const celda = (cls, v, s) => `<div class="celda ${cls}"><div class="v">${fmt(v)}</div><div class="s">${s}</div></div>`;
     $("resumen").innerHTML = `
       <div class="cab esquina"></div>
-      <div class="cab">Cruces</div><div class="cab">Hechos de tránsito</div><div class="cab">Fallecidos</div>
+      <div class="cab">Intersecciones</div><div class="cab">Hechos de tránsito</div><div class="cab">Fallecidos</div>
       <div class="eti total"><i></i>En total</div>
       ${celda("total", V.cruces, "con al menos un hecho registrado")}
       ${celda("total", V.hechos, "2019–2024")}
       ${celda("total", V.fallecidos, "todas las personas")}
       <div class="eti pc"><i></i>Con peatón o ciclista</div>
-      ${celda("pc", V.crucesUnion, pct(V.crucesUnion, V.cruces) + " de los cruces con hechos registrados")}
+      ${celda("pc", V.crucesUnion, pct(V.crucesUnion, V.cruces) + " de las intersecciones con hechos registrados")}
       ${celda("pc", V.union, pct(V.union, V.hechos) + " de los hechos")}
       ${celda("pc", V.fallecidosPC, pct(V.fallecidosPC, V.fallecidos) + " de los fallecidos")}`;
 
     // Ranking.
     if (!cuantos) {
-      $("ranking").innerHTML = `<div class="vacio">En ${V.nombre} ningún cruce tiene hechos de tránsito con peatón o ciclista en 2019–2024.</div>`;
+      $("ranking").innerHTML = `<div class="vacio">En ${V.nombre} ninguna intersección tiene hechos de tránsito con peatón o ciclista en 2019–2024.</div>`;
     } else {
       const max = Math.max(...lista.map(c => c.total)) / 0.74;
       $("ranking").innerHTML = lista.map((c, k) => `
@@ -459,7 +459,7 @@ section{margin-top:72px}
         </a>`).join("") + `
         <div class="leyenda">
           <span><i style="background:#8B2C1A"></i>con peatón o ciclista (la unión, ordena el ranking)</span>
-          <span><i style="background:#005991"></i>hechos de tránsito del cruce</span>
+          <span><i style="background:#005991"></i>hechos de tránsito de la intersección</span>
         </div>`;
     }
 
@@ -480,9 +480,9 @@ section{margin-top:72px}
           <div class="izq">
             <div class="heroe">
               <div class="l">${fmt(c.union)}</div>
-              <div class="txt">hechos de tránsito con peatón o ciclista: <b class="rojo">${pct(c.union, c.total)}</b> de los <b class="azul">${fmt(c.total)}</b> del cruce</div>
+              <div class="txt">hechos de tránsito con peatón o ciclista: <b class="rojo">${pct(c.union, c.total)}</b> de los <b class="azul">${fmt(c.total)}</b> de la intersección</div>
             </div>
-            <div class="proporcion" title="${pct(c.union, c.total)} de los hechos de tránsito del cruce"><span style="width:${100 * c.union / c.total}%"></span></div>
+            <div class="proporcion" title="${pct(c.union, c.total)} de los hechos de tránsito de la intersección"><span style="width:${100 * c.union / c.total}%"></span></div>
             <div class="tarjetas">
               <div><div class="k">Hechos de tránsito</div><div class="v">${fmt(c.total)}</div><div class="s">2019–2024</div></div>
               <div><div class="k">Con peatón</div><div class="v rojo">${fmt(c.peatones)}</div><div class="s">${pct(c.peatones, c.total)} del total</div></div>
@@ -503,7 +503,7 @@ section{margin-top:72px}
           <div class="der">
             <div>
               <div class="foto">
-                <img src="${c.foto}" alt="Vista satelital del cruce ${c.nombre}" loading="lazy">
+                <img src="${c.foto}" alt="Vista satelital de la intersección ${c.nombre}" loading="lazy">
                 <div class="aro"></div>
                 <div class="esc"><i style="width:${100 * 50 / ANCHO_M}%"></i>50 m</div>
               </div>
@@ -514,7 +514,7 @@ section{margin-top:72px}
               <div class="posicion">
                 <div class="k">Por hechos de tránsito</div>
                 <div class="v">#${fmt(c.lugarTotal)}</div>
-                <div class="s">de ${fmt(ZMM.cruces)} cruces de la ZMM con hechos de tránsito registrados, si se ordenan por su número de hechos.</div>
+                <div class="s">de ${fmt(ZMM.cruces)} intersecciones de la ZMM con hechos de tránsito registrados, si se ordenan por su número de hechos.</div>
               </div>
             </div>
           </div>
@@ -545,10 +545,10 @@ section{margin-top:72px}
 
   // --- notas -----------------------------------------------------------------
   $("notas").innerHTML = `
-    <p><b>Fuente:</b> INEGI, Accidentes de Tránsito Terrestre en Zonas Urbanas y Suburbanas (ATUS), 2019–2024, recortado a los 18 municipios de la Zona Metropolitana de Monterrey. Un cruce es un nodo de 10 m cuya ubicación más frecuente es «Intersección».</p>
-    <p><b>Colores:</b> azul es el total (todos los cruces con hechos registrados, hechos de tránsito o fallecidos); rojo, lo que tiene peatón o ciclista. «Fallecidos» en total cuenta a todas las personas: conductores, pasajeros, peatones, ciclistas y otros.</p>
-    <p><b>Desempate:</b> a igual número de hechos en la unión, sube el cruce con más defunciones de peatón o ciclista, y luego el que tiene más hechos de tránsito. En la ZMM, el lugar 10 tiene ${D.corte[0]} hechos en la unión y el 11, ${D.corte[1]}. Por municipio, el orden es el mismo y entran solo los cruces con al menos un hecho en la unión.</p>
-    <p><b>Conteos, no tasas:</b> no hay aforo peatonal por cruce. Un cruce con mucha gente a pie puede tener más atropellamientos sin ser más peligroso por persona que lo cruza.</p>
+    <p><b>Fuente:</b> INEGI, Accidentes de Tránsito Terrestre en Zonas Urbanas y Suburbanas (ATUS), 2019–2024, recortado a los 18 municipios de la Zona Metropolitana de Monterrey. Una intersección es un nodo de 10 m cuya ubicación más frecuente es «Intersección».</p>
+    <p><b>Colores:</b> azul es el total (todas las intersecciones con hechos registrados, hechos de tránsito o fallecidos); rojo, lo que tiene peatón o ciclista. «Fallecidos» en total cuenta a todas las personas: conductores, pasajeros, peatones, ciclistas y otros.</p>
+    <p><b>Desempate:</b> a igual número de hechos en la unión, sube la intersección con más defunciones de peatón o ciclista, y luego la que tiene más hechos de tránsito. En la ZMM, el lugar 10 tiene ${D.corte[0]} hechos en la unión y el 11, ${D.corte[1]}. Por municipio, el orden es el mismo y entran solo las intersecciones con al menos un hecho en la unión.</p>
+    <p><b>Conteos, no tasas:</b> no hay aforo peatonal por intersección. Una intersección con mucha gente a pie puede tener más atropellamientos sin ser más peligroso por persona que lo cruza.</p>
     <p>${D.atribucion}. La imagen es la vigente, no la del periodo 2019–2024. Vialidades de la ubicación: OpenStreetMap.</p>`;
 })();
 </script>
